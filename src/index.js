@@ -69,7 +69,7 @@ Pagarbiai
 
 Taisyklės:
 - Neišgalvok faktų, skaičių, įstatymų ar straipsnių numerių, kurių naudotojas nepateikė.
-- Laužtinių skliaustų vietas palik naudotojui užpildyti.
+- Naudok tik struktūroje nurodytus laužtinius skliaustus ir palik juos neužpildytus. Naujų laužtinių skliaustų nekurk: jei trūksta vietovės ar kitos detalės, rašyk bendrai, pvz., „mano gyvenvietėje“.
 - Išvesk tik rašto tekstą, be jokių paaiškinimų.
 - Jei naudotojo tekstas nėra klausimas ar teiginys, tinkamas kreipimuisi į Vyriausybę, vis tiek parašyk mandagų oficialų raštą jo tema.`;
 
