@@ -354,10 +354,11 @@
     };
     const renderLetter = (text) => {
       $("result").replaceChildren(...text.split(/(\[[^\]\n]+\])/).map((part) => {
-        if (!Object.hasOwn(slots, part)) return part;
+        if (!/^\[.+\]$/.test(part)) return part;
         const span = document.createElement("span");
-        span.className = "slot";
-        span.dataset.slot = part;
+        span.className = "slot empty";
+        span.textContent = part;
+        if (Object.hasOwn(slots, part)) span.dataset.slot = part;
         return span;
       }));
       fillSlots();
@@ -390,7 +391,12 @@
     // googlegmail:// only exists on iOS; Android opens Gmail through mailto.
     $("gmail-app").hidden = !/iPhone|iPad|iPod/.test(navigator.userAgent);
     $("sender").addEventListener("input", fillSlots);
-    $("result").addEventListener("input", updateLinks);
+    $("result").addEventListener("input", () => {
+      for (const span of $("result").querySelectorAll(".slot")) {
+        span.classList.toggle("empty", /\[.+\]/.test(span.textContent));
+      }
+      updateLinks();
+    });
 
     $("form").addEventListener("submit", async (e) => {
       e.preventDefault();
